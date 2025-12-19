@@ -13,7 +13,7 @@ const cors = require('cors');
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-const allowedOrigins = ['http://localhost:5173', 'http://192.168.1.6:3000', 'http://localhost:3000'];
+const allowedOrigins = ['http://localhost:5173', 'http://192.168.81.185:3000', 'http://localhost:3000'];
 app.use(cors({
   origin: function(origin, callback) {
     // Allow requests with no origin (like from mobile apps or curl requests)
@@ -27,6 +27,7 @@ app.use(cors({
   credentials: true
 }));
 
+
 //routes
 app.use('/users' , userRoutes)
 app.use('/admins' , adminRoutes)
@@ -38,7 +39,7 @@ app.use('/clients' , ClientRoutes)
 mongoose.connect('mongodb://localhost:27017/GestionStock')
 .then(()=>{
     console.log('db connected successfull !');
-    app.listen(3000, ()=>{
+    app.listen(3000,()=>{
     console.log('server running on port 3000') })
 })
 .catch(()=>{console.log('error connecting to db');})
